@@ -1,0 +1,27 @@
+services:
+  app:
+    build: .
+    image: "${IMAGE:-timetracker:latest}"
+    restart: unless-stopped
+    ports: ["${PORT:-3000}:${PORT:-3000}"]
+    environment:
+      PORT: "${PORT:-3000}"
+      DATA_DIR: "${DATA_DIR:-/data}"
+      APP_TIMEZONE: "${APP_TIMEZONE:-Asia/Kolkata}"
+      COOKIE_SECURE: "${COOKIE_SECURE:-auto}"
+      SESSION_DAYS: "${SESSION_DAYS:-30}"
+      BACKUP_KEEP: "${BACKUP_KEEP:-14}"
+      LOG_LEVEL: "${LOG_LEVEL:-info}"
+      ALERT_FROM_HOUR: "${ALERT_FROM_HOUR:-8}"
+      ALERT_EVERY_HOURS: "${ALERT_EVERY_HOURS:-1}"
+      ALERT_MAX_BEEPS: "${ALERT_MAX_BEEPS:-10}"
+      SEED_USERS: "${SEED_USERS}"
+    volumes:
+      - timetracker-data:/data
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:' + (process.env.PORT || 3000) + '/api/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+volumes:
+  timetracker-data:

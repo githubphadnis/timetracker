@@ -1,0 +1,761 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Punch How-To Guide — Members, Admins, Backups &amp; Troubleshooting</title>
+  <meta name="description" content="Complete guide to Punch, a self-hosted small-team time clock: quick start, PIN login, member clock in/out, admin Users and Entries (with admin-only absences), CSV exports, Monthly Summary and Rule A overtime, timezone settings, backups, PWA install, troubleshooting and security.">
+  <meta name="theme-color" content="#0a4630">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Punch — Time Tracker">
+  <meta property="og:title" content="Punch How-To Guide — Members, Admins, Backups &amp; Troubleshooting">
+  <meta property="og:description" content="Every screen and operation explained for the person deploying Punch and the people using it. Reference figures only — not a payroll system.">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container">
+      <a class="brand" href="./index.html" aria-label="Punch — home">
+        <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true" focusable="false">
+          <rect width="40" height="40" rx="9" fill="#0a4630"/>
+          <rect x="7" y="9" width="26" height="22" rx="3.5" fill="#fffdf7"/>
+          <rect x="7" y="9" width="26" height="6.5" rx="3.5" fill="#e8e0cd"/>
+          <circle cx="12" cy="12.2" r="1.4" fill="#0a4630"/>
+          <circle cx="17.5" cy="12.2" r="1.4" fill="#0a4630"/>
+          <circle cx="23" cy="12.2" r="1.4" fill="#0a4630"/>
+          <circle cx="28.5" cy="12.2" r="1.4" fill="#0a4630"/>
+          <path d="M20 18.5v5.2l3.6 2.2" fill="none" stroke="#0a4630" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="20" cy="23.7" r="1.6" fill="#b86a12"/>
+        </svg>
+        <span class="brand-name">
+          <strong>Punch</strong>
+          <span>How-to guide</span>
+        </span>
+      </a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="./index.html">Home</a>
+        <a href="#toc">Contents</a>
+        <a href="#quick-start">Quick start</a>
+        <a class="nav-cta" href="#troubleshooting">Troubleshooting</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <header class="page-hero">
+      <div class="container">
+        <p class="kicker">How-to guide</p>
+        <h1>Every screen, start to finish.</h1>
+        <p class="lead">
+          For the person who deploys Punch and the people who use it. This guide covers first
+          login, member clock in/out, every admin screen, reference pay rules, backups, app
+          install, troubleshooting and security notes.
+        </p>
+        <div class="chip-row" aria-label="Guide topics">
+          <span class="chip">Setup</span>
+          <span class="chip">Member</span>
+          <span class="chip">Admin</span>
+          <span class="chip">Operations</span>
+        </div>
+      </div>
+    </header>
+
+    <div class="container guide-layout">
+      <aside class="toc" id="toc" aria-label="Guide contents">
+        <p class="toc-title">Contents</p>
+        <nav aria-label="Guide sections">
+          <ol>
+            <li><a href="#what-it-is">What Punch is — and isn't</a></li>
+            <li><a href="#quick-start">Quick start and configuration</a></li>
+            <li><a href="#first-login">First login and PIN change</a></li>
+            <li><a href="#member">Member guide</a></li>
+            <li><a href="#admin-users">Admin: Users and PINs</a></li>
+            <li><a href="#admin-entries">Admin: Entries (corrections &amp; absences)</a></li>
+            <li><a href="#exports-calendar">Admin: Exports and calendar</a></li>
+            <li><a href="#monthly-summary">Monthly Summary and pay rules</a></li>
+            <li><a href="#timezone-settings">Admin: Timezone settings</a></li>
+            <li><a href="#backup-restore">Backup and restore</a></li>
+            <li><a href="#install-pwa">Install as an app (PWA)</a></li>
+            <li><a href="#https-proxy">HTTPS and reverse proxy</a></li>
+            <li><a href="#troubleshooting">Troubleshooting and FAQ</a></li>
+            <li><a href="#security-privacy">Security and privacy</a></li>
+            <li><a href="#project-checks">Data, code and checks</a></li>
+          </ol>
+        </nav>
+      </aside>
+
+      <article class="guide-body">
+        <section class="guide-section" id="what-it-is" aria-labelledby="what-it-is-title">
+          <div class="section-step">01 · Overview</div>
+          <h2 id="what-it-is-title">What Punch is — and isn't</h2>
+          <p>
+            Punch is a self-hosted, mobile-first time clock for a small fixed team. A single Node
+            process serves the API and the React app, backed by one SQLite database. Members tap
+            <strong>In</strong> or <strong>Out</strong>; admins manage people, correct records and
+            export data.
+          </p>
+
+          <div class="contrast-grid">
+            <div class="contrast-card is">
+              <h3>It is</h3>
+              <ul class="check-list">
+                <li>A two-button time clock with one open shift per person.</li>
+                <li>A roster login with a 4-digit PIN — no usernames or passwords.</li>
+                <li>Read-only <em>My Week</em> and <em>My Pay</em> for members.</li>
+                <li>Admin tools for users, corrections, admin-only absences, CSV exports, calendar, reference summary, timezone and backups.</li>
+              </ul>
+            </div>
+            <div class="contrast-card isnt">
+              <h3>It is not</h3>
+              <ul class="check-list">
+                <li>Payroll or payslips — <em>My Pay</em> and <em>Monthly Summary</em> are reference only.</li>
+                <li>Leave balances, leave requests or approvals — absences are only an admin-marked day flag.</li>
+                <li>An approval workflow, offline action queue or push notification service.</li>
+                <li>Multi-tenant or an OAuth/SSO identity provider.</li>
+              </ul>
+            </div>
+          </div>
+
+          <h3>Roles</h3>
+          <ul>
+            <li><strong>Member</strong> — taps <strong>In</strong> / <strong>Out</strong> on Today, views read-only <em>My Week</em> and <em>My Pay</em>, and can change their own PIN. Members cannot add, edit, delete or retroactively close entries, and cannot mark or view absences.</li>
+            <li><strong>Admin</strong> — manages <em>Users</em>, <em>Entries</em> (including per-day absences), <em>Monthly Summary</em>, <em>Export CSV</em>, <em>Staff Calendar</em> and <em>Settings</em>. Admin accounts are management-only and do not punch In or Out.</li>
+          </ul>
+          <div class="callout warn">
+            <strong>Reference only — not a payslip.</strong> Pay figures in Punch are informational.
+            Official pay, tax, deductions and compliance remain with your payroll process.
+          </div>
+        </section>
+
+        <section class="guide-section" id="quick-start" aria-labelledby="quick-start-title">
+          <div class="section-step">02 · Setup</div>
+          <h2 id="quick-start-title">Quick start and configuration</h2>
+
+          <h3>Run with Docker Compose</h3>
+          <p>You need Docker Engine or Docker Desktop with Compose v2.</p>
+          <pre><code>cp .env.example .env
+# edit .env and set SEED_USERS with your own admin name(s) and PIN(s)
+docker compose up -d --build
+
+# open http://localhost:3000
+# health check:
+curl http://localhost:3000/api/health</code></pre>
+          <ul>
+            <li>Open <code>http://localhost:3000</code> by default (or <code>http://localhost:&lt;PORT&gt;</code> when <code>PORT</code> is changed).</li>
+            <li>Data persists in the <code>timetracker-data</code> volume at <code>/data</code>: the SQLite database <code>app.db</code> and the <code>backups/</code> folder.</li>
+            <li>Compose builds the image locally by default. To run a prebuilt image instead, set <code>IMAGE</code> in <code>.env</code>, for example <code>IMAGE=ghcr.io/&lt;owner&gt;/&lt;repo&gt;:latest</code>, then run <code>docker compose pull &amp;&amp; docker compose up -d</code>.</li>
+            <li>A minimal first-boot <code>.env</code>: <code>PORT=3000</code>, <code>APP_TIMEZONE=Asia/Kolkata</code>, <code>CURRENCY=INR</code>, and <code>SEED_USERS=Admin:Manager:admin:&lt;pin&gt;</code>.</li>
+          </ul>
+
+          <h3>Environment variables</h3>
+          <div class="table-wrap" tabindex="0" role="region" aria-label="Environment variables">
+            <table>
+              <caption>Read at process start. Never commit a real <code>.env</code> or real PINs.</caption>
+              <thead>
+                <tr><th scope="col">Variable</th><th scope="col">Default</th><th scope="col">Purpose</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><code>PORT</code></td><td><code>3000</code></td><td>HTTP port bound on <code>0.0.0.0</code>; also used by Compose port mapping.</td></tr>
+                <tr><td><code>DATA_DIR</code></td><td><code>./data</code></td><td>SQLite database and <code>backups/</code>. Compose mounts <code>/data</code>.</td></tr>
+                <tr><td><code>APP_TIMEZONE</code></td><td><code>Asia/Kolkata</code></td><td>Initial default IANA timezone. Invalid fails at boot. Admin Settings overrides it.</td></tr>
+                <tr><td><code>CURRENCY</code></td><td><code>INR</code></td><td>ISO 4217 currency code for amount labels; read-only in Settings.</td></tr>
+                <tr><td><code>COOKIE_SECURE</code></td><td><code>auto</code></td><td><code>auto</code> sets <code>Secure</code> when <code>X-Forwarded-Proto: https</code>; or <code>true</code> / <code>false</code>.</td></tr>
+                <tr><td><code>SESSION_DAYS</code></td><td><code>30</code></td><td>Session cookie lifetime in days.</td></tr>
+                <tr><td><code>ALERT_FROM_HOUR</code></td><td><code>8</code></td><td>First shift-length reminder, hours after clock-in.</td></tr>
+                <tr><td><code>ALERT_EVERY_HOURS</code></td><td><code>1</code></td><td>Hours between reminder beeps.</td></tr>
+                <tr><td><code>ALERT_MAX_BEEPS</code></td><td><code>10</code></td><td>Maximum reminder beeps per shift.</td></tr>
+                <tr><td><code>BACKUP_KEEP</code></td><td><code>14</code></td><td>Number of daily SQLite backups retained.</td></tr>
+                <tr><td><code>LOG_LEVEL</code></td><td><code>info</code></td><td>Fastify log level.</td></tr>
+                <tr><td><code>SEED_USERS</code></td><td>—</td><td>Insert-only roster sync: comma-separated <code>Name:Label:role:4-digit-pin</code>. New names are created as admins; existing users are untouched.</td></tr>
+                <tr><td><code>IMAGE</code></td><td><code>timetracker:latest</code></td><td>Compose-only image name to build/tag or pull instead of a local build.</td></tr>
+                <tr><td><code>DATABASE_URL</code></td><td>—</td><td>Optional path used by Drizzle tooling; runtime uses <code>DATA_DIR/app.db</code>.</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>Seeding admins (and adding members)</h3>
+          <p>
+            <code>SEED_USERS</code> runs on every boot as an insert-only sync. Each new name is
+            created as an <strong>admin</strong> account; existing users are never modified or
+            deleted, so a rotated PIN is not overwritten and an omission cannot erase history. A
+            malformed entry fails at boot with a validation error that never echoes PINs.
+          </p>
+          <pre><code># Format: Name:Label:role:4-digit-pin, comma-separated
+# Example placeholders only — replace with your own names and PINs
+SEED_USERS=Admin:Manager:admin:&lt;pin&gt;</code></pre>
+          <p>Add members and further admins from <strong>Admin → Users</strong> after signing in. Choose PINs that are not <code>1234</code>, repeated digits, sequences or years.</p>
+
+          <h3>Local development and CLI helpers</h3>
+          <p>Requires Node 22 (use Node 22 for <code>better-sqlite3</code> prebuilt compatibility; the Docker image also uses Node 22).</p>
+          <pre><code>npm ci
+cp .env.example .env
+npm run build
+npm start</code></pre>
+          <ul>
+            <li><code>npm run build &amp;&amp; npm start</code> serves API and SPA together on <code>0.0.0.0:$PORT</code>.</li>
+            <li><code>npm run dev</code> starts only the Vite frontend dev server on port <code>5173</code> (no API proxy).</li>
+            <li>Migrations run automatically on server start; <code>npm run db:generate</code> creates Drizzle migrations and <code>npm run db:migrate</code> applies them manually.</li>
+          </ul>
+          <pre><code># run from the repo root with DATA_DIR pointing at the app's data directory
+npm run user:pin -- --user "Member 1"
+npm run user:deactivate -- --name "Member 1"</code></pre>
+          <p><code>user:pin</code> prompts for a new PIN. <code>user:deactivate</code> hides the user from login and revokes sessions while keeping entries and exports.</p>
+        </section>
+
+        <section class="guide-section" id="first-login" aria-labelledby="first-login-title">
+          <div class="section-step">03 · Sign in</div>
+          <h2 id="first-login-title">First login and PIN change</h2>
+          <ol>
+            <li>Open the app URL. The login screen lists active users with their name and designation; inactive users are hidden.</li>
+            <li>Tap your name. Enter your 4-digit PIN on the large numeric pad. The form submits on the fourth digit automatically, so a 3-digit entry is impossible. Leading zeros are kept as typed: <code>0987</code> is not <code>987</code>.</li>
+            <li>If an admin created your account or reset your PIN, you receive a generated <strong>initial PIN</strong>. After signing in you land on <strong>Choose your own PIN</strong> and cannot open any other screen until you finish:
+              <ul>
+                <li>Step 1 of 3 — enter the PIN you were given.</li>
+                <li>Step 2 of 3 — choose a new 4-digit PIN different from the current one.</li>
+                <li>Step 3 of 3 — re-enter the new PIN to confirm.</li>
+              </ul>
+            </li>
+            <li>After the change, your initial PIN is cleared, the admin's Users screen shows <code>PIN: ****</code>, other sessions are signed out and this device stays signed in on Today.</li>
+            <li>To change your PIN later, use <strong>Change PIN</strong> in the Today footer. Your other sessions are signed out.</li>
+          </ol>
+          <div class="callout">
+            <strong>Admins:</strong> share an initial PIN privately. It is visible on the Users row
+            under <em>"PIN not set yet — share this with them"</em> only until the person chooses
+            their own PIN. It then becomes <code>****</code> and cannot be viewed again.
+          </div>
+          <h3>Wrong PIN and lockout</h3>
+          <ul>
+            <li>Wrong PIN: <em>"That PIN didn't work. Try again."</em> The message does not reveal whether the name or the PIN was wrong.</li>
+            <li>After 5 wrong attempts, that account locks for 60 seconds; further failures double the wait up to 15 minutes (<code>423</code>, <em>"Too many tries. Wait a minute."</em>).</li>
+            <li>After 20 failed attempts in an hour from one IP address, login returns <code>429</code> (<em>"Too many attempts from this device. Try again later."</em>).</li>
+            <li>Accounts seeded through <code>SEED_USERS</code> already have their own PIN and are not forced through the first-login change.</li>
+          </ul>
+        </section>
+
+        <section class="guide-section" id="member" aria-labelledby="member-title">
+          <div class="section-step">04 · Member</div>
+          <h2 id="member-title">Member guide</h2>
+
+          <h3>Today — clock In and Out</h3>
+          <ul>
+            <li>The Today screen shows a status card and exactly two large buttons: <strong>In</strong> and <strong>Out</strong>. The inactive button is disabled with a short reason (<code>Already clocked in</code> / <code>Not clocked in yet</code>).</li>
+            <li>Tap <strong>In</strong> to start a shift and <strong>Out</strong> to close it at the current time. A green toast confirms the time; the status card updates with the running duration.</li>
+            <li>Only one shift can be open at a time. While a shift is open, <strong>In</strong> stays disabled.</li>
+            <li><strong>Shift reminders:</strong> while the app stays open in a browser tab, it beeps hourly from 8 hours after clock-in through 17 hours (10 beeps maximum by default; change with <code>ALERT_FROM_HOUR</code>, <code>ALERT_EVERY_HOURS</code>, <code>ALERT_MAX_BEEPS</code>). Browsers cannot beep while the tab is closed or the phone is locked — a platform limit.</li>
+            <li>Footer links: <strong>My Week</strong>, <strong>My Pay</strong>, <strong>Change PIN</strong> and <strong>Sign out</strong>.</li>
+          </ul>
+
+          <h3>Forgot to clock out?</h3>
+          <ul>
+            <li>If a shift is open now, tap <strong>Out</strong> to close it at the current time.</li>
+            <li>If an old shift was left open from an earlier day, tapping <strong>In</strong> shows <em>"You are still clocked in. Ask an admin to close an old shift."</em> The admin fixes it in <strong>Admin → Entries</strong> by editing the open entry and setting the correct finish time.</li>
+            <li>Members cannot add manual entries, edit hours, delete entries or retroactively close an open shift. Ask an admin to correct a record.</li>
+          </ul>
+
+          <h3>My Week — read-only</h3>
+          <p>
+            Shows one Monday-to-Sunday week with your entries, notes and weekly total. Use the
+            previous and next arrows to move between weeks. There are no Add, Edit or Delete
+            buttons; the screen notes <em>"Read-only. Ask an admin to correct a missed entry."</em>
+            An empty week says <em>"No hours this week yet."</em>
+          </p>
+
+          <h3>My Pay — read-only reference</h3>
+          <p>
+            Use the footer link <strong>My Pay</strong> and the month arrows to view a month's
+            work terms (shift hours, grace, overtime on or No overtime, overtime rate, monthly
+            salary reference) and reference figures: worked time, overtime time, overtime pay,
+            monthly base and total reference. If no terms are set for that month, the screen asks
+            you to contact your admin. It is always read-only and labelled
+            <strong>Reference only — not a payslip</strong>. See <a href="#monthly-summary">Monthly Summary and pay rules</a>.
+          </p>
+        </section>
+
+        <section class="guide-section" id="admin-users" aria-labelledby="admin-users-title">
+          <div class="section-step">05 · Admin</div>
+          <h2 id="admin-users-title">Admin: Users and PINs</h2>
+          <p>
+            Admin accounts land on Today with the <strong>Admin account</strong> panel
+            (&ldquo;You don't need to punch in or out.&rdquo;) and action links: <strong>Users</strong>,
+            <strong>Entries</strong>, <strong>Monthly Summary</strong>, <strong>Export CSV</strong>,
+            <strong>Staff Calendar</strong> and <strong>Settings</strong>. Open <strong>Users</strong>
+            (<code>/admin/users</code>) to manage people.
+          </p>
+          <p>
+            Each row shows the person's name, optional label, role, <strong>Active</strong> or
+            <strong>Inactive</strong> state, PIN status and actions:
+            <strong>Configure Shift &amp; Pay</strong>, <strong>Entries</strong>, <strong>Reset PIN</strong>,
+            <strong>Deactivate</strong> or <strong>Reactivate</strong>, and <strong>Delete</strong>.
+          </p>
+
+          <h3>New User</h3>
+          <ol>
+            <li>Tap <strong>New User</strong>.</li>
+            <li>Enter name, optional label/designation, and choose role <strong>Member</strong> or <strong>Admin</strong>.</li>
+            <li>Choose shift hours (<code>8h</code>, <code>10h</code> or <code>12h</code>) and grace time (<code>15 min</code> or <code>30 min</code>).</li>
+            <li>Optionally enter a base salary. Enter an overtime hourly rate, or tick <strong>No overtime</strong>.</li>
+            <li>Save. The server generates a random 4-digit initial PIN and opens a <strong>Share this PIN</strong> card — it only shows once. The user's initial terms are effective today.</li>
+          </ol>
+          <p>Share the PIN privately. On first sign-in the person must choose their own PIN before using any screen. Name, label and role are chosen at creation; the Configure sheet updates effective-dated terms.</p>
+
+          <h3>PIN handoff and visibility</h3>
+          <ul>
+            <li>While a user has not chosen their own PIN, the Users row displays it under <em>"PIN not set yet — share this with them"</em>.</li>
+            <li>Once they choose a PIN, it is cleared and the row shows <code>PIN: ****</code>. Admins can never see a PIN the user has chosen.</li>
+            <li>Sharing the initial PIN is the admin's job. It is stored only until the user sets their own PIN.</li>
+          </ul>
+
+          <h3>Configure Shift &amp; Pay</h3>
+          <p>
+            Tap <strong>Configure Shift &amp; Pay</strong> on a user row. The sheet edits shift hours,
+            grace, optional base salary, overtime on/off and overtime hourly rate, with an
+            <strong>effective date</strong> (default today). Saving adds a new effective-dated term;
+            earlier months keep the terms that applied then. If overtime is enabled, an hourly rate
+            is required.
+          </p>
+
+          <h3>Reset PIN</h3>
+          <ul>
+            <li>Tap <strong>Reset PIN</strong> and confirm. The text warns that a new PIN will be generated, the user will be signed out and must choose their own PIN next time.</li>
+            <li>The new one-time PIN appears in the <strong>Share this PIN</strong> card.</li>
+            <li>Not available for your own account (use Change PIN) or for inactive users.</li>
+          </ul>
+
+          <h3>Deactivate / Reactivate</h3>
+          <ul>
+            <li><strong>Deactivate</strong> asks for confirmation and explains that the user will be signed out and hidden from the login screen, while their hours stay saved.</li>
+            <li>Deactivated users cannot sign in, but their entries, pay history and exports remain.</li>
+            <li><strong>Reactivate</strong> makes the account active again; they can sign in with their existing PIN (unless it was reset).</li>
+          </ul>
+
+          <h3>Delete a user</h3>
+          <div class="callout danger">
+            <strong>Delete is permanent.</strong> Deleting a user removes the user account
+            <em>and all of their time entries</em>. This cannot be undone from the app.
+          </div>
+          <ul>
+            <li>Tap <strong>Delete</strong>. The <strong>Delete this user?</strong> sheet states: <em>&ldquo;This permanently deletes &lt;name&gt; and their N time entries. This cannot be undone.&rdquo;</em></li>
+            <li>Confirm with <strong>Delete permanently</strong> or cancel.</li>
+            <li>Use <strong>Deactivate</strong> when you may need the history; use Delete only for mistaken or duplicate accounts or when data must be erased.</li>
+            <li>The server blocks deleting your own account and deleting the last active admin, with plain error messages.</li>
+            <li>If you delete by mistake, restore a backup that predates the deletion. Daily backups rotate, so recover promptly.</li>
+            <li>Every user row also has an <strong>Entries</strong> button that opens Admin Entries focused on that person.</li>
+          </ul>
+        </section>
+
+        <section class="guide-section" id="admin-entries" aria-labelledby="admin-entries-title">
+          <div class="section-step">06 · Admin</div>
+          <h2 id="admin-entries-title">Admin: Entries and corrections</h2>
+          <p>
+            Retroactive changes are <strong>admin-only</strong>. Members only clock In/Out and see
+            read-only weeks. Open <strong>Entries</strong> (<code>/admin/entries</code>) from the
+            admin Today nav, or use the <strong>Entries</strong> button on a user row (it opens
+            <code>/admin/entries?userId=&lt;id&gt;</code>). The same screen also holds the
+            admin-only <a href="#absences">Absences</a> section.
+          </p>
+          <ol>
+            <li>Choose a person from the <strong>User</strong> dropdown (active and inactive users are listed).</li>
+            <li>Use the week arrows to view a Monday–Sunday range. The page shows the person's week total and notes: <em>"Retroactive changes are admin-only. Edits are marked modified."</em></li>
+            <li>Add, edit or delete entries as needed. An empty week says <em>"No hours this week yet."</em></li>
+          </ol>
+
+          <h3>Add entry</h3>
+          <p>
+            Tap <strong>+ Add entry</strong> and fill Date, Start time, End time and optional Note.
+            An entry added manually is marked with source <code>manual</code>.
+          </p>
+
+          <h3>Edit entry</h3>
+          <p>
+            Tap <strong>Edit</strong> on an entry to change its date, start time, end time or note.
+            Edited entries are marked <code>modified</code> and appear with the <code>modified</code>
+            flag in the CSV export.
+          </p>
+
+          <h3>Close an open entry</h3>
+          <p>
+            If a user forgot to clock out, the open entry stops them starting a new shift. Tap
+            <strong>Edit</strong> on that entry; the sheet shows <em>"This entry is open. Set an end
+            time to close it."</em> Enter the real finish time and tap <strong>Save changes</strong>.
+            The entry is closed and marked modified.
+          </p>
+
+          <h3>Delete entry</h3>
+          <p>
+            Tap <strong>Delete</strong> and confirm (<em>"Delete this entry? This can't be
+            undone."</em>). Deleted entries disappear from My Week, admin lists, totals, pay
+            reference figures and exports, though a soft-deleted row remains in the SQLite file.
+          </p>
+
+          <h3 id="absences">Absences</h3>
+          <p>
+            For the selected employee and the viewed Monday–Sunday week, the <strong>Absences</strong>
+            section lists the seven days as toggle buttons: <strong>Mark absent</strong> when the day
+            is unmarked, and <strong>Absent ✓</strong> when it is marked. Tap to toggle — a day can be
+            marked with or without entries. The section notes <em>"Admin-only. Marking a day absent
+            does not change hours or pay."</em>
+          </p>
+          <ul>
+            <li><strong>Admin-only.</strong> Members have no absence screen or controls, and absence
+              APIs return <code>403 FORBIDDEN</code> to them.</li>
+            <li><strong>Independent of hours and pay.</strong> Marking or unmarking an absence never
+              creates, edits, deletes or blocks entries and never changes worked time, overtime or
+              pay totals. Absences are also not included in CSV exports.</li>
+            <li>Permanently deleting a user removes their absences with them.</li>
+          </ul>
+
+          <h3>Validation rules</h3>
+          <ul>
+            <li>If end time is on or before start time, the entry is treated as an <strong>overnight</strong> shift ending the next day.</li>
+            <li>Duration must be between 1 minute and 16 hours.</li>
+            <li>Start times in the future are rejected (2-minute clock-skew grace).</li>
+            <li>Entries for the same user may not overlap; overlapping saves are rejected with a conflict.</li>
+            <li>Only one open entry can exist per user.</li>
+          </ul>
+          <div class="callout">
+            <strong>API boundary:</strong> members receive <code>403 FORBIDDEN</code> for manual
+            create, edit, delete, open-entry close and all absence routes. The admin Entries screen
+            uses target-user routes under <code>/api/admin/users/:userId/entries</code> and
+            <code>/api/admin/users/:userId/absences</code>.
+          </div>
+        </section>
+
+        <section class="guide-section" id="exports-calendar" aria-labelledby="exports-title">
+          <div class="section-step">07 · Admin</div>
+          <h2 id="exports-title">Admin: Exports and Staff Calendar</h2>
+
+          <h3>Admin Export CSV</h3>
+          <ol>
+            <li>Open <strong>Export CSV</strong> (<code>/export</code>).</li>
+            <li>Set <strong>From</strong> and <strong>To</strong> dates (default: current month).</li>
+            <li>Under <em>Download by person</em>, each registered user row shows their entry count and total hours for the range. Tap <strong>Download &lt;name&gt;</strong>.</li>
+          </ol>
+          <ul>
+            <li>One file per person — there is no combined file. Filename: <code>hours-&lt;name&gt;-&lt;from&gt;-&lt;to&gt;.csv</code>.</li>
+            <li>Columns: <code>user, designation, date, start_local, end_local, hours_decimal, hours_hhmm, note, source, flags, start_utc, end_utc, updated_at</code>.</li>
+            <li><code>hours_decimal</code> makes spreadsheet <code>SUM()</code> easy; local times use the configured team timezone.</li>
+            <li>Every file ends with a <code>TOTAL</code> row, so one person's file is self-contained.</li>
+            <li><code>flags</code> can contain <code>open</code> (no end time; contributes 0 hours), <code>long_shift</code> (over 10 hours) and <code>modified</code> (admin-edited).</li>
+            <li>An empty date range still downloads a valid CSV with the header and a <code>TOTAL</code> of <code>0.00</code>.</li>
+            <li>Deleted entries are excluded.</li>
+          </ul>
+
+          <h3>Staff Calendar</h3>
+          <p>
+            Open <strong>Staff Calendar</strong> (<code>/calendar</code>) for a month grid. Each day
+            shows the number of distinct people with at least one live entry on that date — a
+            headcount, not total hours. Days with nobody show a dash. Use the month arrows or
+            <strong>This month</strong> to navigate. Deleted entries are excluded.
+          </p>
+        </section>
+
+        <section class="guide-section" id="monthly-summary" aria-labelledby="monthly-title">
+          <div class="section-step">08 · Reference pay</div>
+          <h2 id="monthly-title">Monthly Summary and pay rules</h2>
+
+          <h3>Monthly Summary (admin)</h3>
+          <p>
+            Open <strong>Monthly Summary</strong> (<code>/admin/pay</code>) and use the month arrows.
+            It shows one reference card per employee plus a total card, and includes active users
+            as well as inactive users who have entries in that month. Tap <strong>Download CSV</strong>
+            to save <code>pay-summary-YYYY-MM.csv</code> (columns:
+            <code>user_id,user,designation,is_active,shift_minutes,worked_minutes,overtime_minutes,overtime_pay,monthly_salary,total_reference</code>).
+          </p>
+
+          <h3>Shift and pay terms</h3>
+          <ul>
+            <li>Each user has effective-dated terms: shift hours (<code>8h</code>, <code>10h</code>, <code>12h</code>), overtime grace (<code>15</code> or <code>30</code> minutes), overtime on/off with an hourly rate when on, and an optional monthly salary reference.</li>
+            <li>Amounts are stored in integer minor units and displayed with 2 decimals plus the <code>CURRENCY</code> code (default <code>INR</code>).</li>
+            <li>Changing terms adds a new effective-dated row; earlier months keep the terms that applied then.</li>
+          </ul>
+
+          <h3>Overtime Rule A</h3>
+          <p>
+            Overtime is evaluated <strong>per work day</strong> on the total closed time worked that
+            day:
+          </p>
+          <ul>
+            <li>If worked time is at or below <strong>shift hours + grace</strong>, overtime is zero.</li>
+            <li>If worked time is past shift hours + grace, the <em>whole excess beyond the shift hours</em> counts as overtime (including the grace band).</li>
+            <li>If overtime is off (<strong>No overtime</strong>), overtime is always zero.</li>
+          </ul>
+          <div class="table-wrap" tabindex="0" role="region" aria-label="Overtime Rule A example">
+            <table>
+              <caption>Example: shift 8h, grace 15 min</caption>
+              <thead>
+                <tr><th scope="col">Worked that day</th><th scope="col">Threshold 8h 15m</th><th scope="col">Overtime</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>8h 00m</td><td>At or below</td><td>0</td></tr>
+                <tr><td>8h 10m</td><td>At or below</td><td>0</td></tr>
+                <tr><td>8h 20m</td><td>Past by 5m</td><td>20m (whole excess past 8h)</td></tr>
+                <tr><td>9h 30m</td><td>Past</td><td>1h 30m</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>Rounding and reference totals</h3>
+          <ul>
+            <li>Worked time is aggregated from exact milliseconds of closed entries, with a single round at month end (no per-entry rounding drift). Open entries contribute 0 until closed.</li>
+            <li>Overtime pay uses the terms effective on each work date and is rounded once at month end.</li>
+            <li>Monthly salary uses the terms effective on the last day of the month.</li>
+            <li><code>total_reference = monthly_salary + overtime_pay</code>.</li>
+            <li>These are reference figures only — not a payslip, payroll calculation or tax document.</li>
+          </ul>
+        </section>
+
+        <section class="guide-section" id="timezone-settings" aria-labelledby="timezone-title">
+          <div class="section-step">09 · Admin</div>
+          <h2 id="timezone-title">Admin: Timezone settings</h2>
+          <p>
+            Open <strong>Settings</strong> (<code>/admin/settings</code>) from the admin Today nav.
+            Choose the team timezone from the IANA list (or type it if the browser has no zone
+            list) and tap <strong>Save</strong>. Currency is shown read-only from <code>CURRENCY</code>.
+          </p>
+          <ul>
+            <li><strong>One timezone for the whole team.</strong> Any valid IANA zone is accepted (for example <code>Asia/Kolkata</code> or <code>America/New_York</code>). The selected zone is stored in the database and overrides the <code>APP_TIMEZONE</code> environment default.</li>
+            <li><code>APP_TIMEZONE</code> is an <em>initial default only</em>: an invalid environment value fails at boot. A missing or invalid stored setting falls back to <code>APP_TIMEZONE</code>.</li>
+            <li><strong>What it controls:</strong> which calendar date a new entry belongs to (<code>work_date</code>), Monday–Sunday week and month boundaries, &ldquo;today&rdquo; and &ldquo;this month&rdquo; defaults, local times in CSV exports, and the daily 03:00 backup schedule.</li>
+            <li><strong>DST-aware:</strong> an ambiguous fall-back wall time resolves to the earlier instant; a nonexistent spring-forward wall time shifts forward by the gap.</li>
+            <li><strong>History is preserved:</strong> changing the zone applies to new entries, boundaries, reports and backups. Entries already saved keep their stored <code>work_date</code>.</li>
+            <li>Signed-in clients pick up the new zone from <code>/api/me</code>; the admin's browser applies it immediately on save. The backup scheduler re-reads the zone each cycle.</li>
+          </ul>
+        </section>
+
+        <section class="guide-section" id="backup-restore" aria-labelledby="backup-title">
+          <div class="section-step">10 · Operations</div>
+          <h2 id="backup-title">Backup and restore</h2>
+          <ul>
+            <li>An in-process job runs daily at <strong>03:00 in the configured timezone</strong> and writes <code>app-&lt;timestamp&gt;.db</code> into <code>&lt;DATA_DIR&gt;/backups</code> using SQLite's online backup.</li>
+            <li>Retention keeps the <code>BACKUP_KEEP</code> (default 14) most recent backups and deletes older ones only after a successful backup.</li>
+            <li>A backup is the complete SQLite database: users (including PIN hashes and any unset initial PINs), sessions, entries, deleted-entry markers, effective-dated pay terms and settings (timezone).</li>
+            <li>Migrations run automatically on server start; restoring a backup from the same or an older app version lets the app migrate forward.</li>
+          </ul>
+
+          <h3>Restore steps</h3>
+          <ol>
+            <li>Stop the app or container: <code>docker compose stop app</code>.</li>
+            <li>Replace <code>&lt;DATA_DIR&gt;/app.db</code> with the chosen backup file (for example copy <code>backups/app-&lt;timestamp&gt;.db</code> over <code>app.db</code> in the mounted volume).</li>
+            <li>Remove any stale <code>app.db-wal</code> and <code>app.db-shm</code> files beside it.</li>
+            <li>Start the app again: <code>docker compose start app</code>.</li>
+          </ol>
+          <div class="callout warn">
+            Do not restore while the app is running. Keep a copy of important backups off the
+            same disk or host. Backups contain PIN hashes and any not-yet-set initial PINs, so
+            protect them like the database itself.
+          </div>
+        </section>
+
+        <section class="guide-section" id="install-pwa" aria-labelledby="pwa-title">
+          <div class="section-step">11 · Operations</div>
+          <h2 id="pwa-title">Install as an app (PWA)</h2>
+          <p>
+            Punch ships a web manifest, icons and a service worker. Navigation is network-first,
+            <code>/api/*</code> is never cached, and the cached shell is only an offline fallback.
+            Writes always require a network connection.
+          </p>
+          <ul>
+            <li><strong>Android:</strong> install with <strong>Chrome</strong> (browser menu → <em>Install app</em>, or the <strong>Install</strong> button on the login screen).</li>
+            <li><strong>Do not install from Edge Android:</strong> Edge can create a browser-tied shortcut and may uninstall itself when the shortcut is removed. The app warns Edge users and points them to Chrome. If already added from Edge, long-press the home-screen icon and tap <strong>Remove</strong> — do not uninstall from phone Settings.</li>
+            <li><strong>iPhone/iPad:</strong> tap Share → <strong>Add to Home Screen</strong> → <strong>Add</strong>.</li>
+            <li><strong>Desktop Chrome/Edge:</strong> use the install icon in the address bar or the app menu.</li>
+            <li><strong>After a redeploy:</strong> reopen or reload the app while online so the service worker fetches the new shell. If it looks stale, reload again or clear site data.</li>
+          </ul>
+        </section>
+
+        <section class="guide-section" id="https-proxy" aria-labelledby="https-title">
+          <div class="section-step">12 · Operations</div>
+          <h2 id="https-title">HTTPS and reverse proxy</h2>
+          <ul>
+            <li>The server binds <code>0.0.0.0:$PORT</code> and expects a reverse proxy or tunnel to terminate TLS. There are no hardcoded <code>localhost</code> URLs and no self-managed certificates.</li>
+            <li><code>X-Forwarded-For</code> and <code>X-Forwarded-Proto</code> are trusted. Keep <code>COOKIE_SECURE=auto</code> behind an HTTPS terminator so session cookies get the <code>Secure</code> flag; use <code>true</code> when always HTTPS, or <code>false</code> only for local HTTP testing.</li>
+            <li>Forward the original <code>Host</code> header and serve the app on the same hostname the browser uses. State-changing requests require a matching <code>Origin</code> header; a mismatch returns <code>403 FORBIDDEN</code>.</li>
+            <li>Inject <code>SEED_USERS</code> through the deployment environment; do not bake secrets or PINs into the image.</li>
+            <li>A 4-digit PIN is convenient, not strong. Use HTTPS at minimum. For a public hostname, add an access layer such as a VPN/Tailscale, SSO proxy or tunnel access policy, and choose non-obvious PINs.</li>
+          </ul>
+        </section>
+
+        <section class="guide-section" id="troubleshooting" aria-labelledby="troubleshooting-title">
+          <div class="section-step">13 · Help</div>
+          <h2 id="troubleshooting-title">Troubleshooting and FAQ</h2>
+          <div class="table-wrap" tabindex="0" role="region" aria-label="Troubleshooting table">
+            <table>
+              <thead>
+                <tr><th scope="col">Symptom</th><th scope="col">What to check</th></tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code>npm test</code> fails loading <code>better-sqlite3</code> with a native/ABI error</td>
+                  <td>Use Node 22 (matches the Docker image and prebuilt binaries).</td>
+                </tr>
+                <tr>
+                  <td>Login works, but API calls return <code>403 FORBIDDEN</code></td>
+                  <td>The browser <code>Origin</code> must match the <code>Host</code>. Use one hostname consistently and forward <code>Host</code> from the proxy or tunnel.</td>
+                </tr>
+                <tr>
+                  <td>Session cookie is not set or drops over HTTPS</td>
+                  <td>Keep <code>COOKIE_SECURE=auto</code> and have the proxy send <code>X-Forwarded-Proto: https</code>. Set <code>true</code> only when always served over HTTPS.</td>
+                </tr>
+                <tr>
+                  <td>&ldquo;Too many tries. Wait a minute.&rdquo;</td>
+                  <td>Per-user lockout after 5 wrong PINs. Wait for the shown time or ask an admin to reset the PIN.</td>
+                </tr>
+                <tr>
+                  <td>&ldquo;Too many attempts from this device.&rdquo; (<code>429</code>)</td>
+                  <td>Per-IP login failure throttle (20 failures/hour). Wait and retry.</td>
+                </tr>
+                <tr>
+                  <td>Member can't tap <strong>In</strong></td>
+                  <td>A shift is already open. Tap <strong>Out</strong>, or ask an admin to close an old open entry in Entries with the real finish time.</td>
+                </tr>
+                <tr>
+                  <td>Member can't fix a forgotten clock-out or wrong hours</td>
+                  <td>Retroactive changes are admin-only. Ask an admin to use <strong>Admin → Entries</strong>.</td>
+                </tr>
+                <tr>
+                  <td>How is an absence recorded? / Member asks where to mark absent</td>
+                  <td>Absences are admin-only. An admin opens <strong>Admin → Entries</strong>, picks the employee and week, and taps <strong>Mark absent</strong> on the day (the button then reads <strong>Absent ✓</strong>; tap again to unmark). It does not change hours, pay totals or entries, and members have no absence controls.</td>
+                </tr>
+                <tr>
+                  <td>Initial PIN is not visible in Users</td>
+                  <td>The user already chose their own PIN (shown as <code>****</code>). Use <strong>Reset PIN</strong> for a new one-time PIN.</td>
+                </tr>
+                <tr>
+                  <td>Admin screens are missing</td>
+                  <td>The account's role is <code>member</code>. Create the person as <strong>Admin</strong> in New User or use the seeded admin. Admin accounts do not punch In/Out.</td>
+                </tr>
+                <tr>
+                  <td>Pay totals look unexpected</td>
+                  <td>Check terms in <strong>Configure Shift &amp; Pay</strong> effective on the work date and month end, <code>CURRENCY</code>, timezone boundaries, deleted entries, and Rule A (grace only triggers; the whole excess past shift hours counts).</td>
+                </tr>
+                <tr>
+                  <td>Dates or backup time are off by hours</td>
+                  <td>Set the correct IANA zone in <strong>Admin → Settings</strong>. Existing entries keep their saved <code>work_date</code>; new entries, boundaries, reports and backups use the new zone.</td>
+                </tr>
+                <tr>
+                  <td>No backup file appears</td>
+                  <td>Backups run at 03:00 in the configured timezone. Check <code>LOG_LEVEL=info</code> logs and that <code>/data/backups</code> is on the persistent volume. Retention keeps the latest <code>BACKUP_KEEP</code>.</td>
+                </tr>
+                <tr>
+                  <td>Data disappeared after redeploy</td>
+                  <td>Ensure the <code>timetracker-data</code> volume is mounted at <code>/data</code> and <code>DATA_DIR</code> matches it.</td>
+                </tr>
+                <tr>
+                  <td>App looks stale after deploy</td>
+                  <td>Reload or reopen while online so the service worker fetches the new shell. Clear site data if an old cache persists.</td>
+                </tr>
+                <tr>
+                  <td>Reminder beeps did not fire</td>
+                  <td>The app must be open in a browser tab. Browsers cannot beep when closed or the screen is locked.</td>
+                </tr>
+                <tr>
+                  <td>PIN pad rejects a 3-digit PIN</td>
+                  <td>PINs are exactly 4 digits; the pad submits on the 4th digit. <code>0987</code> is valid.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="guide-section" id="security-privacy" aria-labelledby="security-title">
+          <div class="section-step">14 · Trust</div>
+          <h2 id="security-title">Security and privacy</h2>
+
+          <h3>PINs and sessions</h3>
+          <ul>
+            <li>A 4-digit PIN has only 10,000 combinations. Guessing is limited by a per-user lockout (5 failures → 60 s, doubling to a 15-minute cap), a per-IP failure throttle (20/hour), generic errors, constant-time hash comparison and salted PBKDF2-HMAC-SHA256 PIN hashes.</li>
+            <li>PINs are never logged or returned to non-admin users. Choose non-obvious PINs and avoid <code>1234</code>, repeated digits, sequences and years.</li>
+            <li>Sessions use an opaque random token; only its hash is stored in the database. The cookie is <code>HttpOnly</code>, <code>SameSite=Lax</code>, <code>Secure</code> per <code>COOKIE_SECURE</code>, <code>Path=/</code>, and lasts <code>SESSION_DAYS</code> (default 30 days).</li>
+            <li>State-changing requests need a matching <code>Origin</code> header. Responses include <code>X-Content-Type-Options: nosniff</code>, <code>X-Frame-Options: DENY</code> and <code>Referrer-Policy: no-referrer</code>.</li>
+            <li>Admins see a generated initial PIN only while the user has not chosen their own; it is cleared on change and shown as <code>****</code> afterwards. There is no self-service &ldquo;forgot PIN&rdquo; — an admin resets it.</li>
+          </ul>
+
+          <h3>Data at rest and what is stored</h3>
+          <ul>
+            <li>Everything lives in one unencrypted SQLite database under <code>DATA_DIR</code>, plus WAL/SHM sidecars and backups. Protect the host, volume and backups with OS permissions and encryption as appropriate.</li>
+            <li>Stored data: user name, optional label, role, active flag, PIN hash (and one-time initial PIN while unset), hashed session tokens and timestamps, time entries (UTC millisecond timestamps, stored local <code>work_date</code>, optional note, source, modified/deleted markers, idempotency keys), effective-dated pay terms and the timezone setting.</li>
+            <li>No email addresses, phone numbers, analytics, external fonts, CDNs or third-party calls are used. The docs site is static HTML/CSS.</li>
+            <li>Backups contain PIN hashes, sessions, entries and any not-yet-set initial PINs. A backup taken before a deletion still contains the old data until it rotates out.</li>
+          </ul>
+
+          <h3>Deletion semantics</h3>
+          <ul>
+            <li>Deleting an <strong>entry</strong> hides it from lists, totals and exports; the row remains as a soft-deleted record in SQLite.</li>
+            <li>Deleting a <strong>user</strong> is a hard delete: the user row and all of their entry, session and pay-term rows are permanently removed from the database. Backups made before the delete still contain them until rotated.</li>
+            <li>For departing team members who may be needed for history, prefer <strong>Deactivate</strong>.</li>
+          </ul>
+
+          <h3>Not a payroll or compliance system</h3>
+          <p>
+            Punch does not calculate statutory pay, taxes, deductions or payslips. Verify all
+            exports and reference figures before using them for payment. Record-keeping and
+            compliance obligations remain with your organisation.
+          </p>
+        </section>
+
+        <section class="guide-section" id="project-checks" aria-labelledby="project-title">
+          <div class="section-step">15 · Reference</div>
+          <h2 id="project-title">Data, code and checks</h2>
+
+          <h3>Storage and architecture</h3>
+          <p>
+            One Node process serves <code>/api/*</code> and the built React SPA. SQLite via
+            <code>better-sqlite3</code> and Drizzle ORM lives in <code>DATA_DIR/app.db</code> (WAL
+            mode); nightly backups live in <code>DATA_DIR/backups/</code>. Migrations run
+            automatically on start.
+          </p>
+
+          <h3>Project layout</h3>
+          <pre><code>server/        Fastify app, auth (PIN/session/guards), routes, services, DB, backup
+shared/        Zod schemas, shared types, timezone/DST-aware time helpers
+web/           React + Vite SPA, screens, components, PWA manifest/service worker/icons
+tests/         Vitest tests (unit and API via Fastify inject against temp SQLite)
+scripts/       Migration and CLI helpers (user PIN, user deactivate)
+drizzle/       SQL migrations
+docs/          Static docs site (index.html, guide.html, styles.css, favicon.svg)
+.github/       GitHub Actions workflows (Docker image and GitHub Pages)</code></pre>
+
+          <h3>Checks</h3>
+          <pre><code>npm run lint
+npm run typecheck
+npm test
+npm run build</code></pre>
+          <p>
+            Vitest covers time and timezone/DST helpers, PIN hashing and change PIN, clock-in
+            overlap and entry rules, admin user and entry APIs, pay/overtime calculations, admin
+            settings, export totals, calendar, backup scheduling, config validation and PWA
+            helpers.
+          </p>
+          <ul>
+            <li><strong>Docker workflow:</strong> on pushes to <code>main</code>, runs lint, typecheck and tests, then builds and pushes the image to GitHub Container Registry (<code>ghcr.io/&lt;owner&gt;/&lt;repo&gt;:latest</code>).</li>
+            <li><strong>Docs workflow:</strong> <code>.github/workflows/pages.yml</code> deploys <code>docs/</code> on pushes to <code>main</code> that touch <code>docs/**</code> (and on manual dispatch). In the repository settings, set <em>Pages → Build and deployment → Source</em> to <strong>GitHub Actions</strong> once. The site is served at <code>https://&lt;owner&gt;.github.io/&lt;repo&gt;/</code>; all links are relative.</li>
+          </ul>
+
+          <div class="stack-top">
+            <a class="btn btn-primary" href="./index.html">Back to overview</a>
+            <a class="btn btn-ghost" href="#top">Back to top</a>
+          </div>
+        </section>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-brand">
+        Punch
+        <span>Self-hosted time clock · Reference figures only — not a payslip.</span>
+      </div>
+      <nav class="footer-links" aria-label="Footer navigation">
+        <a href="./index.html">Home</a>
+        <a href="#toc">Contents</a>
+        <a href="#top">Back to top</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

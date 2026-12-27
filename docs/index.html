@@ -1,0 +1,402 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Punch — Two-button time clock for a small team</title>
+  <meta name="description" content="Punch is a self-hosted, mobile-first time clock for small teams. Members tap In or Out, admins manage people and corrections, and SQLite keeps the hours on your own server. Reference pay figures only — not a payroll system.">
+  <meta name="theme-color" content="#0a4630">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Punch — Time Tracker">
+  <meta property="og:title" content="Punch — Two-button time clock for a small team">
+  <meta property="og:description" content="A self-hosted, mobile-first time clock: two buttons for the team, clean admin tools for people, corrections, admin-marked absences, exports and backups. Not a payroll system.">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container">
+      <a class="brand" href="./index.html" aria-label="Punch — home">
+        <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true" focusable="false">
+          <rect width="40" height="40" rx="9" fill="#0a4630"/>
+          <rect x="7" y="9" width="26" height="22" rx="3.5" fill="#fffdf7"/>
+          <rect x="7" y="9" width="26" height="6.5" rx="3.5" fill="#e8e0cd"/>
+          <circle cx="12" cy="12.2" r="1.4" fill="#0a4630"/>
+          <circle cx="17.5" cy="12.2" r="1.4" fill="#0a4630"/>
+          <circle cx="23" cy="12.2" r="1.4" fill="#0a4630"/>
+          <circle cx="28.5" cy="12.2" r="1.4" fill="#0a4630"/>
+          <path d="M20 18.5v5.2l3.6 2.2" fill="none" stroke="#0a4630" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="20" cy="23.7" r="1.6" fill="#b86a12"/>
+        </svg>
+        <span class="brand-name">
+          <strong>Punch</strong>
+          <span>Time tracker</span>
+        </span>
+      </a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="#features">Features</a>
+        <a href="#roles">Roles</a>
+        <a href="#how-it-works">How it works</a>
+        <a href="#quick-start">Quick start</a>
+        <a class="nav-cta" href="./guide.html">Read the guide</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="kicker">Self-hosted time clock</p>
+          <h1 id="hero-title">Two buttons.<br><span class="marker">Honest hours.</span></h1>
+          <p class="lead">
+            Punch is a mobile-first time clock for a small team. Your people tap
+            <strong>In</strong> or <strong>Out</strong>, admins fix the records, and one SQLite
+            file on your own server keeps the truth. It is a time clock — not a payroll system.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="./guide.html">Read the how-to guide</a>
+            <a class="btn btn-ghost" href="#quick-start">Quick start</a>
+          </div>
+          <ul class="hero-facts" aria-label="At a glance">
+            <li><strong>4-digit</strong> PIN login</li>
+            <li><strong>1</strong> Docker container</li>
+            <li><strong>SQLite</strong> on your volume</li>
+            <li><strong>PWA</strong> install on phones</li>
+          </ul>
+        </div>
+
+        <div class="hero-visual">
+          <svg class="dial" viewBox="0 0 260 260" aria-hidden="true" focusable="false">
+            <circle cx="130" cy="130" r="124" fill="#fffdf7" stroke="#0a4630" stroke-width="3"/>
+            <circle cx="130" cy="130" r="112" fill="none" stroke="#0a4630" stroke-width="1.5" stroke-dasharray="2 7"/>
+            <circle cx="130" cy="130" r="100" fill="none" stroke="#0a4630" stroke-width="12" pathLength="12" stroke-dasharray="0.12 0.88"/>
+            <line x1="130" y1="130" x2="82" y2="126" stroke="#15241d" stroke-width="7" stroke-linecap="round"/>
+            <line x1="130" y1="130" x2="196" y2="108" stroke="#0a4630" stroke-width="5" stroke-linecap="round"/>
+            <circle cx="130" cy="130" r="7" fill="#b86a12"/>
+          </svg>
+
+          <div class="timecard" role="img" aria-label="Illustration of the Punch Today screen: clocked in since 9:12 AM for 2 hours 14 minutes, In and Out buttons, and a Monday to Friday week ledger.">
+            <div class="punch-strip" aria-hidden="true">
+              <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+            </div>
+            <div class="timecard-body">
+              <div class="tc-top">
+                <span>Time card</span>
+                <span>Week 51</span>
+              </div>
+              <div class="tc-status">
+                <span class="tc-dot" aria-hidden="true"></span>
+                <div>
+                  <span>Clocked in since 9:12 AM</span>
+                  <strong>2h 14m</strong>
+                </div>
+              </div>
+              <div class="tc-actions">
+                <span class="tc-btn is-disabled">In</span>
+                <span class="tc-btn">Out</span>
+              </div>
+              <p class="tc-hint">Already clocked in</p>
+              <div class="tc-ledger" aria-hidden="true">
+                <div class="tc-row">
+                  <span>Mon</span><span class="tc-bar"><i style="width:82%"></i></span><b>8.2h</b>
+                </div>
+                <div class="tc-row">
+                  <span>Tue</span><span class="tc-bar"><i style="width:88%"></i></span><b>8.8h</b>
+                </div>
+                <div class="tc-row is-long">
+                  <span>Wed</span><span class="tc-bar"><i style="width:97%"></i></span><b>9.7h</b>
+                </div>
+                <div class="tc-row">
+                  <span>Thu</span><span class="tc-bar"><i style="width:85%"></i></span><b>8.5h</b>
+                </div>
+                <div class="tc-row">
+                  <span>Fri</span><span class="tc-bar"><i style="width:56%"></i></span><b>5.6h</b>
+                </div>
+              </div>
+              <div class="tc-foot">
+                <span>SQLite · your server</span>
+                <span>Not payroll</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="clear-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="kicker">Clear about its job</p>
+          <h2 id="clear-title">A time clock, deliberately.</h2>
+          <p>
+            Punch records when people work and gives admins honest records to review and export.
+            It stays small on purpose, so it is easy to run and hard to misread.
+          </p>
+        </div>
+        <div class="contrast-grid">
+          <div class="contrast-card is">
+            <h3>It is a time clock</h3>
+            <ul class="check-list">
+              <li>A dedicated Today screen with exactly <strong>In</strong> and <strong>Out</strong>.</li>
+              <li>Roster login with a 4-digit PIN — no usernames or passwords to manage.</li>
+              <li>Admin tools for people, shift and pay terms, corrections, admin-marked absences, exports and a calendar.</li>
+              <li>Self-hosted: one container, one SQLite database, automatic daily backups.</li>
+            </ul>
+          </div>
+          <div class="contrast-card isnt">
+            <h3>It is not payroll</h3>
+            <ul class="check-list">
+              <li><em>My Pay</em> and <em>Monthly Summary</em> are read-only reference figures, not payslips.</li>
+              <li>No tax, deductions, payslip generation or payroll integrations.</li>
+              <li>No leave balances, leave requests/approvals, project, task or break tracking. Absences are only an admin day marker.</li>
+              <li>No offline action queue, push notifications or background tracking.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="features" aria-labelledby="features-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="kicker">What is inside</p>
+          <h2 id="features-title">Small surface, complete loop.</h2>
+          <p>
+            Every feature serves the same short loop: clock the hours, correct mistakes, review
+            the week or month, and keep a backup you can restore.
+          </p>
+        </div>
+
+        <div class="feature-grid">
+          <article class="feature-card">
+            <div class="feature-meta">
+              <span class="feature-num">01</span>
+              <span class="tag tag-member">Member</span>
+            </div>
+            <h3>Two buttons, no guesswork</h3>
+            <p>
+              Today shows one status card and <strong>In</strong> / <strong>Out</strong>, with one open
+              shift at a time, confirmation toasts and hourly shift-length reminders while the app is open.
+            </p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-meta">
+              <span class="feature-num">02</span>
+              <span class="tag">Everyone</span>
+            </div>
+            <h3>PIN login with a clean handoff</h3>
+            <p>
+              Tap your name and key in four digits. Admin-created or reset accounts get a one-time
+              initial PIN, visible to admins only until the person chooses their own, then shown as
+              <code>****</code>.
+            </p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-meta">
+              <span class="feature-num">03</span>
+              <span class="tag tag-member">Member</span>
+            </div>
+            <h3>Read-only hours and pay</h3>
+            <p>
+              <em>My Week</em> shows your entries and weekly total without edit buttons.
+              <em>My Pay</em> adds month-by-month worked time, Rule A overtime and reference amounts —
+              clearly labelled not a payslip.
+            </p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-meta">
+              <span class="feature-num">04</span>
+              <span class="tag tag-admin">Admin</span>
+            </div>
+            <h3>People and corrections</h3>
+            <p>
+              Create users, set <strong>Configure Shift &amp; Pay</strong> with an effective date,
+              reset PINs, deactivate or reactivate — or permanently delete a user and their entries.
+              Fix any user's records from <strong>Entries</strong> and mark per-day
+              <strong>absences</strong> there (independent of hours and pay).
+            </p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-meta">
+              <span class="feature-num">05</span>
+              <span class="tag tag-admin">Admin</span>
+            </div>
+            <h3>Exports that add up</h3>
+            <p>
+              One CSV per person with a trailing <code>TOTAL</code> row and <code>open</code>,
+              <code>long_shift</code> and <code>modified</code> flags. Plus a Staff Calendar
+              headcount grid and a Monthly Summary with CSV download.
+            </p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-meta">
+              <span class="feature-num">06</span>
+              <span class="tag">Operator</span>
+            </div>
+            <h3>Timezone, backups, install</h3>
+            <p>
+              Pick any IANA timezone in Settings (DST-aware), get an automatic SQLite backup at
+              03:00 in that zone with retention, and install the app to phone home screens as a PWA.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="roles" aria-labelledby="roles-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="kicker">Who sees what</p>
+          <h2 id="roles-title">Two roles, one clear boundary.</h2>
+          <p>
+            Members only clock and read their own reference views. Admins run the roster and
+            correct records. Admin accounts are management-only and do not punch In or Out.
+          </p>
+        </div>
+
+        <div class="role-grid">
+          <article class="role-card member">
+            <div class="role-head">
+              <h3>Member</h3>
+              <span class="stamp">Clock in / out</span>
+            </div>
+            <p>The phone-first screen for the people doing the work.</p>
+            <ul class="check-list">
+              <li>Tap your name and enter your 4-digit PIN on the pad.</li>
+              <li>Tap <strong>In</strong> or <strong>Out</strong> on Today.</li>
+              <li>Browse <strong>My Week</strong> and <strong>My Pay</strong> read-only.</li>
+              <li>Change your own PIN from the Today footer.</li>
+            </ul>
+            <p class="role-foot">No add, edit, delete, backdated entries or absence controls — ask an admin to correct a record.</p>
+          </article>
+
+          <article class="role-card">
+            <div class="role-head">
+              <h3>Admin</h3>
+              <span class="stamp">Manage &amp; correct</span>
+            </div>
+            <p>The runbook for the person keeping the records honest.</p>
+            <ul class="check-list">
+              <li><strong>Users</strong> — New User, Configure Shift &amp; Pay, Reset PIN, Deactivate/Reactivate, Delete.</li>
+              <li><strong>Entries</strong> — add, edit, delete or close open entries for any user, and mark or unmark per-day absences (admin-only; no effect on hours or pay).</li>
+              <li><strong>Export CSV</strong> — one download per person for any date range.</li>
+              <li><strong>Staff Calendar</strong> — see how many people logged in each day.</li>
+              <li><strong>Monthly Summary</strong> — per-employee reference figures and CSV.</li>
+              <li><strong>Settings</strong> — team timezone; currency stays server-configured.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="how-it-works" aria-labelledby="how-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="kicker">How it works</p>
+          <h2 id="how-title">From deploy to first export.</h2>
+          <p>Three steps, one small server, no external services.</p>
+        </div>
+
+        <ol class="steps">
+          <li class="step">
+            <span class="step-num" aria-hidden="true">1</span>
+            <h3>Deploy the container</h3>
+            <p>
+              Copy the environment example, set your admin roster in <code>SEED_USERS</code>, and run
+              <code>docker compose up -d --build</code>. SQLite and backups live on one mounted volume.
+            </p>
+          </li>
+          <li class="step">
+            <span class="step-num" aria-hidden="true">2</span>
+            <h3>Seed admins, add the team</h3>
+            <p>
+              <code>SEED_USERS</code> entries create admin accounts on first boot. Sign in, add members
+              in <strong>Users</strong>, set shift and pay terms with an effective date, and hand over
+              each one-time PIN privately.
+            </p>
+          </li>
+          <li class="step">
+            <span class="step-num" aria-hidden="true">3</span>
+            <h3>Clock, correct, export</h3>
+            <p>
+              The team taps <strong>In</strong> / <strong>Out</strong> on their phones. Admins fix missed
+              or old shifts in <strong>Entries</strong>, export CSV per person, check
+              <strong>Monthly Summary</strong>, and let the 03:00 backup run.
+            </p>
+          </li>
+        </ol>
+
+        <div class="stack-top">
+          <a class="btn btn-ghost" href="./guide.html">Open the full guide</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="quickstart-band" id="quick-start" aria-labelledby="quick-title">
+      <div class="container quickstart-grid">
+        <div>
+          <p class="kicker">Quick start</p>
+          <h2 id="quick-title">Up in three commands.</h2>
+          <p class="quick-copy">
+            You need Docker Engine or Docker Desktop with Compose v2. Compose builds the image
+            locally by default; set <code>IMAGE</code> to pull a prebuilt image instead.
+          </p>
+          <ul class="check-list quickstart-list">
+            <li>Open <code>.env.example</code> as <code>.env</code> and set your own admin PINs.</li>
+            <li>Visit <code>http://localhost:3000</code> after the container is healthy.</li>
+            <li>Put HTTPS in front before sharing it beyond your own machine.</li>
+          </ul>
+          <a class="btn btn-primary" href="./guide.html#quick-start">Configuration details</a>
+        </div>
+        <div>
+          <pre aria-label="Docker Compose quick start commands"><code>cp .env.example .env
+# edit .env — set SEED_USERS with your admin name and PIN
+docker compose up -d --build
+
+# optional: run a prebuilt image instead of building
+# IMAGE=ghcr.io/&lt;owner&gt;/&lt;repo&gt;:latest</code></pre>
+          <p class="quickstart-note">
+            Example roster entry: <code>SEED_USERS=Admin:Manager:admin:&lt;pin&gt;</code>.
+            Seeded names become admins; add members from <strong>Users</strong>.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta-band" aria-labelledby="cta-title">
+      <div class="container">
+        <div class="cta-inner">
+          <div>
+            <h2 id="cta-title">Every screen, explained plainly.</h2>
+            <p>The full guide covers first login, every member and admin flow, backups, PWA install and troubleshooting.</p>
+          </div>
+          <a class="btn btn-primary" href="./guide.html">Read the how-to guide</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-brand">
+        Punch
+        <span>Self-hosted time clock · Reference figures only — not a payslip.</span>
+      </div>
+      <nav class="footer-links" aria-label="Footer navigation">
+        <a href="./index.html">Home</a>
+        <a href="./guide.html">How-to guide</a>
+        <a href="#top">Back to top</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>
