@@ -1,8 +1,8 @@
-# Time Tracker ("Punch")
+# Time Tracker
 
 A mobile-first time clock for a small team: members tap **In** or **Out**, admins manage people and correct records, and everything lives in one self-hosted Docker container backed by SQLite.
 
-> **Punch is a time clock, not a payroll system.** *My Pay* and *Monthly Summary* are read-only reference figures, not payslips. Official pay, tax and compliance calculations stay with your payroll process.
+> **Time Tracker is a time clock, not a payroll system.** *My Pay* and *Monthly Summary* are read-only reference figures, not payslips. Official pay, tax and compliance calculations stay with your payroll process.
 
 It is built for a small fixed team (roughly a handful of non-technical users on phones, with desktop as a secondary screen). It is not a SaaS product, has no external services, and stores all data on your own server.
 

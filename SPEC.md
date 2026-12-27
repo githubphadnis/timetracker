@@ -1,4 +1,4 @@
-# SPEC.md — Time Registration App ("Punch")
+# SPEC.md — Time Registration App
 
 **Status:** DRAFT v0.4 — all decisions answered; ready for sign-off. No application code is written until this is signed off.
 **Owner:** Principal Architect
